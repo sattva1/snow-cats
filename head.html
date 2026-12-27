@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snow Cats</title>
+<meta name="claude:search" content="Snow Cats, a wordless winter sandbox game for touchscreens. A random snowy map with tall hills, walls and swinging platforms where a ginger cat and a white cat play. Roll snowballs and snowmen with a finger, carry and throw the ragdoll cats, roll a cat into a snowball, freeze it, ride a sled, and wipe off the snow the cats throw at the screen. An animated hand shows the gestures.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Snow Cats">
+<meta name="theme-color" content="#2a3472">
+<link rel="apple-touch-icon" href="%%ICON%%">
+<style>
+:root{color-scheme:dark;--ink:#26305f;--snow:#fbfcff;--red:#e5484d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{position:fixed;inset:0;margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#2a3472;color:var(--snow);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:absolute;inset:0;pointer-events:none;padding:calc(10px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 0 calc(12px + env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:flex-start;justify-content:flex-end}
+button{font:inherit;color:var(--ink);background:var(--snow);border:0;cursor:pointer;touch-action:manipulation;pointer-events:auto}
+button:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
+.rb{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;box-shadow:0 4px 0 #a9b8ea}
+.rb:active{transform:translateY(3px);box-shadow:0 1px 0 #a9b8ea}
+.rb svg{width:30px;height:30px}
+#side{display:flex;gap:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Snowy playground with cats"></canvas>
+<div id="hud">
+  <div id="side">
+    <button class="rb" id="bMap" aria-label="New random map"><svg viewBox="0 0 30 30" fill="none" stroke="#26305f" stroke-width="2.6" stroke-linejoin="round"><rect x="4.5" y="4.5" width="21" height="21" rx="5" transform="rotate(-10 15 15)"/><g fill="#e5484d" stroke="none"><circle cx="10" cy="11" r="2.3"/><circle cx="19" cy="9.6" r="2.3"/><circle cx="15" cy="15" r="2.3"/><circle cx="11.4" cy="20.4" r="2.3"/><circle cx="20.4" cy="18.8" r="2.3"/></g></svg></button>
+    <button class="rb" id="bSled" aria-label="Return the sled to the hilltop"><svg viewBox="0 0 30 30" fill="none" stroke="#e5484d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h19"/><path d="M7 12v8M18 12v8" stroke="#26305f"/><path d="M3 21h18c5 0 7-4 5-8" /></svg></button>
+    <button class="rb" id="bSnd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 30 30" fill="none" stroke="#26305f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v6h5l6 5V7l-6 5z" fill="#26305f"/><path id="wv" d="M20 11c2 2 2 6 0 8M24 8c4 4 4 10 0 14"/><path id="xx" d="M20 12l6 6M26 12l-6 6" stroke="#e5484d" visibility="hidden"/></svg></button>
+  </div>
+</div>
+<script>
